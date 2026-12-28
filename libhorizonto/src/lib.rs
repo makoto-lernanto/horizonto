@@ -43,9 +43,10 @@ pub use protokolo::{
 /// Versio de la biblioteko, legata el la laborloka `Cargo.toml`.
 pub const VERSIO: &str = env!("CARGO_PKG_VERSION");
 
-/// La subtenata `libmikerno`-ABI. La regula Q15 postulas, ke ĉi tiu valoro,
-/// la protokola versio kaj la manifesta `fluo`-versio restu kongruaj.
-pub const MIKERNO_ABI: u16 = 2;
+/// La subtenata `libmikerno`-ABI, fiksita al `3` por H2. La regula Q15
+/// postulas, ke ĉi tiu valoro, la protokola versio kaj la manifesta
+/// `fluo`-versio restu kongruaj.
+pub const MIKERNO_ABI: u16 = 3;
 
 #[cfg(test)]
 mod testoj {
@@ -53,9 +54,9 @@ mod testoj {
 
     #[test]
     fn versioj_kaj_abi_kongruas() {
-        assert_eq!(VERSIO, "0.1.0");
+        assert_eq!(VERSIO, "0.2.0");
         assert_eq!(PROTOKOLA_VERSIO, 1);
         assert_eq!(FLUO_VERSIO, "0.1");
-        assert_eq!(MIKERNO_ABI, 2);
+        assert_eq!(MIKERNO_ABI, 3);
     }
 }

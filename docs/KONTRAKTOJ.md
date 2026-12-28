@@ -1,8 +1,9 @@
-# Horizonto — kontraktoj de H1
+# Horizonto — kontraktoj de H2
 
-> **Versio:** 0.1.0 (Cargo-laborloko) · **Fazo:** H1 «Kontraktoj kaj skeleto»
-> **Normaj fontoj:** [`HORIZONTO.md`](HORIZONTO.md) §3–§7,
-> `../mikerno/docs/FLUOU.md` §9.1, `../mikerno/docs/MEJLOSTONOJ.md` §9.1–§9.3.
+> **Versio:** 0.2.0 (Cargo-laborloko) · **Fazo:** H2 «Kunhava memoro kaj unua fenestro»
+> **Normaj fontoj:** [`HORIZONTO.md`](HORIZONTO.md) §3–§9,
+> `../mikerno/docs/FLUOU.md` §9.1, `../mikerno/docs/MEJLOSTONOJ.md` §9.1–§9.3,
+> `../mikerno/docs/ABI-3-K1-K2.md` K1–K31.
 >
 > Ĉi tiu dokumento fiksas la servan modelon, la fenestran protokolon, la
 > enigajn eventojn, la manifestan formon kaj la petojn al MiKerno. La
@@ -26,14 +27,17 @@ kerno
        └─ aplikaĵoj (laŭ la manifestoj)
 ```
 
-H1 fiksas nur la kontraktojn kaj la purajn tipojn. Neniu servo ankoraŭ
-ruliĝas; la sesio kaj la kompozitoro venas en H2. Aplikaĵo **DEVI NE** povas
-lanĉi procezon sen kapablo donita de la sesio.
+H1 fiksas nur la kontraktojn kaj la purajn tipojn; Neniu servo ankoraŭ
+ruliĝas. La sesio kaj la kompozitoro venas en H2. Aplikaĵo **DEVI NE** povas
+lanĉi procezon sen kapablo donita de la sesio. En H2, la `demo_app` kaj la
+`kompozitoro` komenciĝas je la sekva paĝo po la `sesio`, kaj la pixel hasheoj
+estas verifigitaj inter x86_64 kaj aarch64 (vidu `docs/FIKSAĴOJ.md`).
 
 | Servo | Kesto | Tasko | Unua Fazo |
 | --- | --- | --- | --- |
 | `sesio` | `sesio` | Iniciativo, procezoj, permesoj, pakaĵoj | H2 |
 | `kompozitoro` | `kompozitoro` | Frambufo, fenestroj, fokuso, enigo | H2 |
+| `demo_app` | `demo_app` | Aplikaĵo kun Lumo, fenestro, damĝo, restarigo post paneo | H2 |
 | `ligo` | `ligo` | Ŝelo en fenestro; tekstaj komandoj | H4 |
 | `eniro` | `eniro` | Komanda paletro `Ctrl+E` | H4 |
 | `dosierujo` | `dosierujo` | Dosiera administrado | H4 |
@@ -254,13 +258,22 @@ aparataro, identa mapado aŭ senposeda `unsafe`.
 
 ## 7. Versia kongruo
 
-`PROTOKOLA_VERSIO = 1`, `FLUO_VERSIO = "0.1"` kaj `MIKERNO_ABI = 2` estas la
-solaj deklaritaj versioj en `libhorizonto`. La protokola versio kaj la
+`PROTOKOLA_VERSIO = 1`, `FLUO_VERSIO = "0.1"` kaj `MIKERNO_ABI = 3` estas la
+deklaritaj versioj en `libhorizonto` por H2. La protokola versio kaj la
 manifesta `fluo` estas malsamaj nomspacoj, sed ili priskribas la saman
 kontrakton; `Manifesto::validi` rifuzas alian valoron anstataŭ adapti ĝin
-(Q15). H1 ankoraŭ ne vokas `libmikerno`, do `MIKERNO_ABI` estas antaŭa
-deklaro por H2; kiam la unua voko alvenos, la pordego kontrolos ĝin kontraŭ
-la efektiva ABI.
+(Q15). H2 uzas `libmikerno` kun ABI 3; `MIKERNO_ABI` kontroliĝas per la
+loka pordego kaj per `docs/ESCEPTOJ.md` rilate al la ekscia versio (Q15).
+
+### D01 — surhavigita fenestra memoro (registrita ankaŭ en Lumo)
+
+La fenestra surfaco estas surhavigita memoro: la aplikaĵo skribas al sia
+propra surfaco, kaj la kompozitoro mapas ĝin nurlege kaj legas nur la
+damaĝon. Ĉi tiu decido estas registrita en `docs/KONTRAKTOJ.md` §4.2 de
+Horizonto (H2, 2026-12-27). En Lumo ĝi restas sub la marko `K03-REV` en
+§6; la identigilo `D01` de Lumo en §7 restas rezervita por determinismo,
+do la du decisoĵaj identigiloj ne pleniĝas.
+
 
 ## 8. Kontrolo
 

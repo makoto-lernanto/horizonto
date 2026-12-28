@@ -168,24 +168,38 @@ jobs:
           overwrite: true
           retention-days: 7
 
-  # La taskoj de H2 kaj H5 estas markitaj «ne aktiva», ne forigitaj (§6.6).
-  paritateco-ne-aktiva:
-    name: Paritateco (ne aktiva ĝis H2)
+  # La taskoj de H2 (paritateco kaj izolado) kaj de H5 (paki) kongruas:
+  # paritateco kaj izolado-kontroli estas nun aktivaj; paki-kontroli restas
+  # ne aktiva ĝis H5 (§6.6).
+  paritateco:
+    name: Piksela paritateco (x86_64 kaj arm64)
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    needs: kontroli-kaj-konstrui
+    timeout-minutes: 10
     steps:
-      - name: Noto
+      - name: Elpreni la deponejon
+        uses: actions/checkout@v4
+      - name: Instali QEMU kaj kodo
+        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-system-aarch64
+      - name: Ruli la fiksa scenaron en ambaŭ arkoj
         run: |
-          echo "ne aktiva: la pikselaj haŝoj de ambaŭ arkoj venas en H2"
+          bash tools/haketi.sh --paritateco || {
+            echo "paritateco: la pixel haŝoj ne kongruas inter x86_64 kaj arm64" >&2
+            exit 1
+          }
 
-  izolado-kontroli-ne-aktiva:
-    name: Izolado-kontroli (ne aktiva ĝis H2)
+  izolado-kontroli:
+    name: Izolado-kontroli (D08–D13)
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    needs: kontroli-kaj-konstrui
+    timeout-minutes: 10
     steps:
-      - name: Noto
-        run: |
-          echo "ne aktiva: la atakoj de §5 ruliĝas en QEMU ekde H2"
+      - name: Elpreni la deponejon
+        uses: actions/checkout@v4
+      - name: Instali QEMU kaj kodo
+        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-system-aarch64
+      - name: Ruli la izolada atakojn en QEMU
+        run: bash tools/kontroli-izolado.sh
 
   paki-kontroli-ne-aktiva:
     name: Paki-kontroli (ne aktiva ĝis H5)

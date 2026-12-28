@@ -1,7 +1,7 @@
 # Horizonto — normiga priskribo
 
-> **Stato:** skeleto `0.1.0` · **Celo:** `1.0.0` · **Licenco:** MIT
-> **Dato:** 2026-11-21 · **Deponejo:** `~/horizonto`
+> **Stato:** skeleto `0.2.0` · **Celo:** `1.0.0` · **Licenco:** MIT
+> **Dato:** 2026-11-21
 >
 > Ĉi tiu dokumento estas la normo por la Horizonto-sistemo. La kvalita
 > konstitucio de MiKerno restas la supera normo por la tuta projekto; Horizonto

@@ -1,6 +1,6 @@
 # Horizonto
 
-**Versio:** 0.1.0 (Cargo-laborloko)
+**Versio:** 0.2.0 (Cargo-laborloko)
 
 Horizonto estas la uzantlanda sistemo super la kerno MiKerno: sesio,
 kompozitoro, fenestra protokolo, ŝelo, unuaj aplikaĵoj, SDK kaj pakaĵoj.
